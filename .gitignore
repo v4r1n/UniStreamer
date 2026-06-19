@@ -12,6 +12,7 @@
 
 # Package Files #
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.war
 *.nar
 *.ear
@@ -34,3 +35,17 @@ target/
 
 .hintrc
 .DS_Store
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local runtime/config/secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+reward-rules.local.yml
+plugins/UniStreamer/
+logs/

@@ -1,0 +1,22 @@
+config-version: 1
+language: en_US
+server-id: paper-survival
+
+command-aliases:
+  - unistreamer
+
+backend:
+  base-url: "http://127.0.0.1:8098"
+  service-token: ""
+
+status-poll-interval-ticks: 300
+reward-claim-interval-ticks: 600
+
+delivery:
+  allowed-command-roots:
+    - lp
+    - give
+
+metrics:
+  enabled: false
+  bstats-plugin-id: 0

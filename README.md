@@ -1,36 +1,40 @@
-<img src="icon.png" alt="ChatPointsTTV icon" style="width: 3vw; float: left"/>
+# UniStreamer
 
-<h1>ChatPointsTTV</h1>
+UniStreamer is the UniCraft creator streaming system built from the ChatPointsTTV codebase.
 
-[![Modrinth Downloads](https://img.shields.io/modrinth/dt/chatpointsttv?style=for-the-badge&color=97ca00&logo=modrinth)](https://modrinth.com/plugin/chatpointsttv)
-[![CurseForge Downloads](https://img.shields.io/curseforge/dt/910370?style=for-the-badge&color=97ca00&logo=curseforge)](https://www.curseforge.com/minecraft/bukkit-plugins/chatpointsttv)
-[![Spigot Downloads](https://img.shields.io/spiget/downloads/112532?style=for-the-badge&logo=spigotmc&color=97ca00)](https://www.spigotmc.org/resources/chatpointsttv-twitch-integration-for-streamers.112532/)
-[![GitHub Downloads](https://img.shields.io/github/downloads/gospelbg/chatpointsttv/total?style=for-the-badge&color=97ca00&logo=github)](https://github.com/GospelBG/ChatPointsTTV/releases)
+The first production slice is the Twitch MVP:
 
-ChatPointsTTV is a Spigot plugin designed to foster interaction between streamers and their audience on Twitch or TikTok LIVE. Set up your own rewards in exchange for engagement on your streams (such as Twitch Channel Points, follows, donations, subscriptions...). Spawn mobs, give items or run any command when an event occurs.  
+- creator Twitch linking through backend-owned Device Flow
+- centralized live-session tracking
+- 2-hour reward eligibility and ledger protection
+- Paper-side PlaceholderAPI status display
+- Paper-side reward delivery through backend claim APIs
 
-Possibilities to connect with your audience are endless!
+## Modules
 
-## Download
+- `core` - platform-independent domain models and business services.
+- `backend` - Ktor service that owns Twitch monitoring, storage, migrations, reward ledger, and private REST API.
+- `paper` - Paper plugin for `/unistreamer`, PlaceholderAPI, status cache, and reward delivery.
 
-This GitHub repository hosts both the source code of the plugin and compiled versions. You can download a compiled .jar file through any of these links.
+## Build
 
-* Modrinth: <https://modrinth.com/plugin/chatpointsttv>  
-* CurseForge: <https://www.curseforge.com/minecraft/bukkit-plugins/chatpointsttv>  
-* GitHub: <https://github.com/GospelBG/ChatPointsTTV/releases>  
-* SpigotMC: <https://www.spigotmc.org/resources/chatpointsttv.112532>
-* Hangar: <https://hangar.papermc.io/GosDev/ChatPointsTTV>
+```powershell
+./gradlew build
+```
 
-These are the only official download mirrors. Any downloads besides these links may not be genuine.
+The Paper artifact is produced by `paper:shadowJar`. The backend service artifact is produced by `backend:shadowJar`.
 
-For installation instructions and more information about the plugin, please visit the [documentation website](https://gosdev.me/chatpointsttv/install/)
+## Configuration
 
-## Support the project
+Secrets are never committed. Production values must come from environment variables or GitHub Secrets:
 
-If you find this plugin helpful I would greately appreciate a positive review on the [SpigotMC Resource Page](https://www.spigotmc.org/resources/chatpointsttv-twitch-integration-for-streamers.112532/).  
-Additionally, if you feel generous, you can support further development of the project through my [Ko-fi page](https://ko-fi.com/gosdev).
+- `UNISTREAMER_SERVICE_TOKEN`
+- `UNISTREAMER_TOKEN_KEY`
+- `TWITCH_CLIENT_ID`
+- `UNISTREAMER_DB_URL`
+- `UNISTREAMER_DB_USER`
+- `UNISTREAMER_DB_PASSWORD`
 
-## Credits
+## Attribution
 
-- [Twitch4J](https://twitch4j.github.io/) - Twitch API Support  
-- [TikTokLiveJava](https://github.com/jwdeveloper/TikTokLiveJava) - TikTok API Support
+UniStreamer preserves the original ChatPointsTTV license and attribution. The upstream project was created by GosDev and is available at <https://github.com/GospelBG/ChatPointsTTV>.

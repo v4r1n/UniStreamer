@@ -1,0 +1,22 @@
+messages-version: 1
+prefix: "<dark_aqua>[UniStreamer]</dark_aqua> "
+
+command:
+  help: "<gray>Commands: <white>{commands}</white>"
+  version: "<gray>UniStreamer version <white>{version}</white>"
+  no-permission: "<red>You do not have permission to use that command."
+  player-only: "<red>Only players can use that command."
+  reload-success: "<green>UniStreamer reloaded."
+  reload-failed: "<red>UniStreamer reload failed. Check console."
+  link-usage: "<red>Usage: /unistreamer link twitch"
+  unlink-usage: "<red>Usage: /unistreamer unlink twitch"
+  link-started: "<green>Open <white>{url}</white> and enter code <white>{code}</white>."
+  link-complete: "<green>Twitch account linked: <white>{account}</white>."
+  link-expired: "<red>Twitch link request expired. Run the link command again."
+  unlink-complete: "<green>Twitch account unlinked."
+  unlink-none: "<yellow>No linked Twitch account was found."
+  status-player: "<gray>Live status: <white>{live}</white>"
+  status-console: "<gray>Use this command in-game to see your live status."
+  admin-usage: "<red>Usage: /unistreamer admin health"
+  admin-health: "<green>Backend health: <white>{status}</white>"
+  backend-error: "<red>Backend error: <white>{error}</white>"

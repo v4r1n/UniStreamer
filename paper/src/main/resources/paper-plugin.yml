@@ -1,0 +1,30 @@
+name: UniStreamer
+version: 0.1.0
+main: com.v4r1n.unistreamer.paper.UniStreamerPlugin
+description: UniCraft creator streaming rewards for Twitch
+author: v4r1n
+api-version: '26.1.2'
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  unistreamer:
+    description: Main UniStreamer command
+    usage: /unistreamer <help|version|link|unlink|status|reload|admin>
+    permission: unistreamer.command
+
+permissions:
+  unistreamer.command:
+    default: true
+  unistreamer.command.version:
+    default: true
+  unistreamer.command.link:
+    default: true
+  unistreamer.command.unlink:
+    default: true
+  unistreamer.command.status:
+    default: true
+  unistreamer.command.reload:
+    default: op
+  unistreamer.admin:
+    default: op

@@ -1,0 +1,8 @@
+rules:
+  - key: twitch-two-hours
+    platform: TWITCH
+    enabled: true
+    minimum-live-seconds: 7200
+    cooldown-policy: DAILY
+    auto-approve: true
+    command-template: "lp user {player} permission settemp unistreamer.creator true 1d"
